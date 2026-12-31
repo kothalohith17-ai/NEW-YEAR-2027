@@ -105,12 +105,12 @@ function drawFrame(now){
  if(elapsed<DURATION_MS){raf=requestAnimationFrame(drawFrame)}else{running=false;startBtn.disabled=false;recordBtn.disabled=false;statusEl.textContent="Show finished! Tap Start Show to watch again ✨";drawIdle()}
 }
 function startShow(){
- if(!photoReady){statusEl.textContent='Please wait for "sowmya.jpg" to load.';return}
+ if(!photoReady){statusEl.textContent='Please wait for "sowmya.png" to load.';return}
  cancelAnimationFrame(raf);running=true;startedAt=performance.now();lastFirework=0;fireworks=[];startBtn.disabled=true;statusEl.textContent="Enjoy the New Year show! 🎆";raf=requestAnimationFrame(drawFrame);
 }
 startBtn.addEventListener("click",startShow);
 async function startRecording(){
- if(!photoReady){statusEl.textContent='Please wait for "sowmya.jpg" to load.';return}
+ if(!photoReady){statusEl.textContent='Please wait for "sowmya.png" to load.';return}
  if(!canvas.captureStream||!window.MediaRecorder){statusEl.textContent="Recording is not supported in this browser. Use Start Show instead.";return}
  try{
   const stream=canvas.captureStream(30);let mime="";
